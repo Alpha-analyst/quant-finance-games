@@ -1,0 +1,16 @@
+{
+  "name": "quant-finance-games",
+  "version": "1.0.0",
+  "description": "Two free browser games that teach quant finance from zero, in plain language",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node tests/run.js serve",
+    "test": "node tests/run.js",
+    "test:story": "node tests/run.js story",
+    "test:city": "node tests/run.js city"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

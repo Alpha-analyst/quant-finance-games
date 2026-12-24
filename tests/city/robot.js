@@ -1,0 +1,4 @@
+// drives the taxi along the route by itself, for tests
+window.AUTO=(max,stop)=>{const s=()=>d.s;let n=0;while(n<max){const q=s(),c=q.car,p=q.path;const k={};if(stop&&stop(q))break;let g=q.goal||stop.t;const R=W.route(c.x,c.z,g.x,g.z);let tx=g.x,tz=g.z,acc=0,need=7+W.speed(c)*.45;for(let i=1;i<R.length;i++){const L=Math.hypot(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1]);if(acc+L>need){const t=(need-acc)/L;tx=R[i-1][0]+(R[i][0]-R[i-1][0])*t;tz=R[i-1][1]+(R[i][1]-R[i-1][1])*t;const dx=(R[i][0]-R[i-1][0])/L,dz=(R[i][1]-R[i-1][1])/L;tx+=dz*2.2;tz-=dx*2.2;break}acc+=L}
+const D=Math.hypot(g.x-c.x,g.z-c.z),da=W.angle(Math.atan2(tx-c.x,tz-c.z)-c.h),v=W.speed(c);if(D<4.5)k.KeyS=v>.4;else{const want=Math.min(Math.abs(da)>.35?6:15,2+D*.55);k[v<want?'KeyW':'KeyS']=v<want||v>want+2;if(da>.04)k.KeyA=true;if(da<-.04)k.KeyD=true}
+d.step(2,.033,k);n+=2}return n}

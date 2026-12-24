@@ -1,0 +1,8 @@
+node_modules/
+tests/shots/
+paisa-city/tools/photos/
+paisa-city/tools/rocketbox
+paisa-city/tools/out/
+paisa-city/tools/__pycache__/
+paisa-city/tools/walls_preview.jpg
+.DS_Store
